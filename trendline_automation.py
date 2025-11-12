@@ -1,7 +1,7 @@
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
-
+import mplfinance as mpf 
 
 def check_trend_line(support: bool, pivot: int, slope: float, y: np.array):
     # compute sum of differences between line and prices, 
@@ -142,35 +142,11 @@ for i in range(lookback - 1, len(data)):
 data['support_slope'] = support_slope
 data['resist_slope'] = resist_slope
 
-plt.style.use('dark_background')
-fig, ax1 = plt.subplots()
-ax2 = ax1.twinx()
-data['close'].plot(ax=ax1)
-data['support_slope'].plot(ax=ax2, label='Support Slope', color='green')
-data['resist_slope'].plot(ax=ax2, label='Resistance Slope', color='red')
-plt.title("Trend Line Slopes BTC-USDT Daily")
-plt.legend()
-plt.show()
 
 
 
 
-
-
-
-
-
-
-
-'''
-# Plot Trendlines on candles 
-# Library for plotting candles
-# pip install mplfinance
-import mplfinance as mpf 
-
-
-
-candles = data.iloc[-30:] # Last 30 candles in data
+candles = data.iloc[1000:1500] # Last 30 candles in data
 support_coefs_c, resist_coefs_c = fit_trendlines_single(candles['close'])
 support_coefs, resist_coefs = fit_trendlines_high_low(candles['high'], candles['low'], candles['close'])
 
@@ -200,4 +176,3 @@ s_seq2 = get_line_points(candles, support_line_c)
 r_seq2 = get_line_points(candles, resist_line_c)
 mpf.plot(candles, alines=dict(alines=[s_seq, r_seq, s_seq2, r_seq2], colors=['w', 'w', 'b', 'b']), type='candle', style='charles', ax=ax)
 plt.show()
-'''
